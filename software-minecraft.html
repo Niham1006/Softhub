@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft - Software Details | SoftHub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .software-detail {
+      padding-top: 20px;
+    }
+    
+    .breadcrumb {
+      padding: 20px 0;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    
+    .breadcrumb span {
+      margin: 0 8px;
+    }
+    
+    .software-header {
+      background: linear-gradient(135deg, #dcfce7 0%, #f8fafc 100%);
+      padding: 40px;
+      border-radius: var(--radius);
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+    
+    @media (max-width: 768px) {
+      .software-header {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+    
+    .software-icon-large {
+      width: 120px;
+      height: 120px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #65a30d 0%, #3f6212 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .software-icon-large i {
+      font-size: 48px;
+      color: var(--white);
+    }
+    
+    .software-header-info {
+      flex-grow: 1;
+    }
+    
+    .software-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    
+    .software-title h1 {
+      font-size: 2.5rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+    
+    .software-version {
+      background-color: #bbf7d0;
+      color: #16a34a;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    
+    .software-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray);
+    }
+    
+    .meta-item i {
+      color: #65a30d;
+    }
+    
+    .rating-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--light);
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+    
+    .rating-stars {
+      color: var(--warning);
+    }
+    
+    .rating-value {
+      font-weight: 600;
+    }
+    
+    .rating-count {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+    
+    .software-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .download-btn-large {
+      background-color: #65a30d;
+      color: var(--white);
+      padding: 15px 30px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+    }
+    
+    .download-btn-large:hover {
+      background-color: #3f6212;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .secondary-btn {
+      background-color: var(--white);
+      color: #65a30d;
+      border: 2px solid #65a30d;
+      padding: 15px 30px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+    }
+    
+    .secondary-btn:hover {
+      background-color: #bbf7d0;
+    }
+    
+    .software-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+    
+    @media (max-width: 992px) {
+      .software-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .software-main {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+    
+    .software-sidebar {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      height: fit-content;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--secondary);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--light-gray);
+    }
+    
+    .software-description {
+      line-height: 1.8;
+      color: var(--secondary);
+      margin-bottom: 30px;
+    }
+    
+    .features-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    
+    .feature-item {
+      display: flex;
+      gap: 15px;
+      padding: 15px;
+      background-color: var(--light);
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+    
+    .feature-item:hover {
+      background-color: #bbf7d0;
+      transform: translateY(-3px);
+    }
+    
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background-color: #65a30d;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .feature-icon i {
+      font-size: 20px;
+    }
+    
+    .feature-text h4 {
+      margin-bottom: 5px;
+      color: var(--secondary);
+    }
+    
+    .feature-text p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    
+    .system-requirements {
+      margin-bottom: 40px;
+    }
+    
+    .requirements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    
+    .requirement-card {
+      background-color: var(--light);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      border-left: 4px solid #65a30d;
+    }
+    
+    .requirement-card h4 {
+      color: var(--secondary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .requirement-card h4 i {
+      color: #65a30d;
+    }
+    
+    .requirement-card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    
+    .screenshots {
+      margin-bottom: 40px;
+    }
+    
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .screenshot-item {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    
+    .screenshot-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .screenshot-placeholder {
+      width: 100%;
+      height: 200px;
+      background-color: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+    }
+    
+    .sidebar-section {
+      margin-bottom: 30px;
+    }
+    
+    .sidebar-section:last-child {
+      margin-bottom: 0;
+    }
+    
+    .info-card {
+      background-color: var(--light);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+    }
+    
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    
+    .info-item:last-child {
+      border-bottom: none;
+    }
+    
+    .info-label {
+      color: var(--gray);
+      font-weight: 500;
+    }
+    
+    .info-value {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    
+    .license-badge {
+      background-color: #bbf7d0;
+      color: #16a34a;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    
+    .download-options {
+      margin-top: 20px;
+    }
+    
+    .download-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background-color: var(--light);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      transition: var(--transition);
+    }
+    
+    .download-option:hover {
+      background-color: #bbf7d0;
+    }
+    
+    .platform-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .platform-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: #65a30d;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .platform-details h4 {
+      margin-bottom: 5px;
+      color: var(--secondary);
+    }
+    
+    .platform-details p {
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+    
+    .download-link {
+      background-color: #65a30d;
+      color: var(--white);
+      padding: 8px 20px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    
+    .download-link:hover {
+      background-color: #3f6212;
+    }
+    
+    .similar-software {
+      margin-top: 60px;
+    }
+    
+    .similar-software h2 {
+      margin-bottom: 30px;
+    }
+    
+    .similar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    
+    .similar-card {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      padding: 25px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      text-align: center;
+    }
+    
+    .similar-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .similar-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 16px;
+      background-color: #bbf7d0;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .similar-icon i {
+      font-size: 32px;
+      color: #65a30d;
+    }
+    
+    .similar-card h4 {
+      margin-bottom: 10px;
+      color: var(--secondary);
+    }
+    
+    .similar-card p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+    
+    .view-similar {
+      background-color: transparent;
+      color: #65a30d;
+      border: 2px solid #65a30d;
+      padding: 8px 20px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    
+    .view-similar:hover {
+      background-color: #65a30d;
+      color: var(--white);
+    }
+    
+    .game-modes {
+      margin-bottom: 40px;
+    }
+    
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .mode-tab {
+      padding: 12px 24px;
+      background-color: var(--light-gray);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    
+    .mode-tab.active {
+      background-color: #65a30d;
+      color: var(--white);
+    }
+    
+    .mode-content {
+      background-color: var(--light);
+      border-radius: var(--radius-sm);
+      padding: 25px;
+      display: none;
+    }
+    
+    .mode-content.active {
+      display: block;
+    }
+    
+    .mode-content h4 {
+      margin-bottom: 15px;
+      color: var(--secondary);
+    }
+    
+    .mode-content p {
+      line-height: 1.7;
+      color: var(--gray);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-cube"></i>
+          <span>SoftHub</span>
+        </div>
+        <nav class="nav">
+          <a href="index.html"><i class="fas fa-home"></i> Home</a>
+          <a href="category.html"><i class="fas fa-th-large"></i> Categories</a>
+          <a href="index.html#trending-apps"><i class="fas fa-fire"></i> Trending Apps</a>
+          <a href="index.html#trending-games"><i class="fas fa-gamepad"></i> Trending Games</a>
+          <a href="index.html#top-downloads"><i class="fas fa-trophy"></i> Top Downloads</a>
+          <a href="#"><i class="fas fa-user"></i> Account</a>
+        </nav>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container software-detail">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>></span>
+      <a href="category.html">Categories</a>
+      <span>></span>
+      <a href="category-games.html">Games & Entertainment</a>
+      <span>></span>
+      <span>Minecraft</span>
+    </div>
+
+    <section class="software-header">
+      <div class="software-icon-large">
+        <i class="fas fa-cube"></i>
+      </div>
+      <div class="software-header-info">
+        <div class="software-title">
+          <h1>Minecraft</h1>
+          <span class="software-version">Version 1.20.4</span>
+          <span class="license-badge">Paid</span>
+        </div>
+        <div class="software-meta">
+          <div class="meta-item">
+            <i class="fas fa-download"></i>
+            <span>12.7M+ downloads</span>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-file-archive"></i>
+            <span>2.8 GB</span>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-calendar"></i>
+            <span>Updated: Dec 2024</span>
+          </div>
+          <div class="rating-badge">
+            <div class="rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <span class="rating-value">4.9</span>
+            <span class="rating-count">(142,856 reviews)</span>
+          </div>
+        </div>
+        <p>A sandbox construction game where players explore infinite worlds, build structures, craft items, and survive against monsters.</p>
+        <div class="software-actions">
+          <a href="#download" class="download-btn-large">
+            <i class="fas fa-shopping-cart"></i>
+            Buy Now
+          </a>
+          <a href="https://minecraft.net/trial" class="secondary-btn" target="_blank">
+            <i class="fas fa-play-circle"></i>
+            Free Trial
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="software-content">
+      <div class="software-main">
+        <div class="software-description">
+          <h2 class="section-title">About Minecraft</h2>
+          <p>Minecraft is a sandbox video game developed by Mojang Studios. In Minecraft, players explore a blocky, procedurally generated 3D world with virtually infinite terrain, and may discover and extract raw materials, craft tools and items, and build structures, earthworks, and machines. Depending on game mode, players can fight computer-controlled mobs, as well as cooperate with or compete against other players in the same world.</p>
+          <p>Game modes include a survival mode, in which players must acquire resources to build the world and maintain health, and a creative mode, where players have unlimited resources and can fly. Minecraft has been critically acclaimed, winning several awards and being described as one of the greatest video games of all time. With over 300 million copies sold across all platforms, it is the best-selling video game of all time.</p>
+        </div>
+
+        <div class="software-features">
+          <h2 class="section-title">Key Features</h2>
+          <div class="features-list">
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-infinity"></i>
+              </div>
+              <div class="feature-text">
+                <h4>Infinite Worlds</h4>
+                <p>Procedurally generated worlds with virtually infinite terrain</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-hammer"></i>
+              </div>
+              <div class="feature-text">
+                <h4>Crafting System</h4>
+                <p>Craft tools, weapons, armor, and complex machinery</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="feature-text">
+                <h4>Multiplayer</h4>
+                <p>Play with friends on servers or Realms with up to 10 players</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-ghost"></i>
+              </div>
+              <div class="feature-text">
+                <h4>Mobs & Creatures</h4>
+                <p>Encounter friendly animals and hostile mobs in diverse biomes</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-paint-brush"></i>
+              </div>
+              <div class="feature-text">
+                <h4>Customization</h4>
+                <p>Mods, texture packs, and skins to customize your experience</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-dragon"></i>
+              </div>
+              <div class="feature-text">
+                <h4>Adventure Mode</h4>
+                <p>Play custom maps and adventures created by the community</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-modes">
+          <h2 class="section-title">Game Modes</h2>
+          <div class="mode-tabs">
+            <div class="mode-tab active" data-mode="survival">Survival Mode</div>
+            <div class="mode-tab" data-mode="creative">Creative Mode</div>
+            <div class="mode-tab" data-mode="adventure">Adventure Mode</div>
+            <div class="mode-tab" data-mode="hardcore">Hardcore Mode</div>
+          </div>
+          
+          <div class="mode-content active" id="survival-mode">
+            <h4>Survival Mode</h4>
+            <p>In Survival mode, players must gather natural resources such as wood and stone found in the environment in order to craft certain blocks and items. Depending on the difficulty, monsters spawn in darker areas outside a certain radius of the character, requiring players to build a shelter at night. The mode also has a health bar which is depleted by attacks from mobs, falls, drowning, falling into lava, suffocation, starvation, and other events. Players also have a hunger bar, which must be periodically refilled by eating food in-game.</p>
+          </div>
+          
+          <div class="mode-content" id="creative-mode">
+            <h4>Creative Mode</h4>
+            <p>In Creative mode, players have access to nearly all resources and items in the game through the inventory menu, and can place or remove them instantly. Players can toggle the ability to fly freely around the game world at will, and their characters do not take any damage, are not affected by hunger, and can destroy blocks with a single hit. The game mode helps players focus on building and creating large projects.</p>
+          </div>
+          
+          <div class="mode-content" id="adventure-mode">
+            <h4>Adventure Mode</h4>
+            <p>Adventure mode is designed specifically so that players can experience user-crafted custom maps and adventures. Gameplay is similar to Survival mode but with various restrictions, which can be applied to the game world by the creator of the map. This forces players to obtain the required items and experience adventures in the way that the map maker intended.</p>
+          </div>
+          
+          <div class="mode-content" id="hardcore-mode">
+            <h4>Hardcore Mode</h4>
+            <p>Hardcore mode is essentially Survival mode, locked at the hardest difficulty setting and with permanent death. When a player dies in a hardcore world, they are no longer allowed to interact with it, so they must either be spectators or delete the world entirely. This mode is only accessible in the Java Edition of Minecraft.</p>
+          </div>
+        </div>
+
+        <div class="system-requirements">
+          <h2 class="section-title">System Requirements</h2>
+          <div class="requirements-grid">
+            <div class="requirement-card">
+              <h4><i class="fas fa-desktop"></i> Operating System</h4>
+              <p>Windows: Windows 7 or later<br>macOS: macOS 10.12 Sierra or later<br>Linux: Modern distributions</p>
+            </div>
+            <div class="requirement-card">
+              <h4><i class="fas fa-microchip"></i> Processor</h4>
+              <p>Intel Core i3-3210 or AMD A8-7600 APU<br>For better experience: Intel i5 or AMD Ryzen 5</p>
+            </div>
+            <div class="requirement-card">
+              <h4><i class="fas fa-memory"></i> RAM</h4>
+              <p>4 GB minimum (Java Edition)<br>8 GB recommended<br>16 GB for modded gameplay</p>
+            </div>
+            <div class="requirement-card">
+              <h4><i class="fas fa-hdd"></i> Storage</h4>
+              <p>4 GB for game files<br>Additional 1 GB per world save<br>SSD recommended for loading</p>
+            </div>
+            <div class="requirement-card">
+              <h4><i class="fas fa-video"></i> Graphics</h4>
+              <p>Intel HD Graphics 4000 or AMD Radeon R5<br>NVIDIA GeForce 400 or AMD Radeon HD 7000<br>2 GB VRAM recommended</p>
+            </div>
+            <div class="requirement-card">
+              <h4><i class="fas fa-wifi"></i> Internet</h4>
+              <p>Required for multiplayer<br>Broadband for Realms/servers<br>Offline single-player available</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="screenshots">
+          <h2 class="section-title">Screenshots</h2>
+          <div class="screenshots-grid">
+            <div class="screenshot-item">
+              <div class="screenshot-placeholder">
+                <i class="fas fa-image"></i> Minecraft World
+              </div>
+            </div>
+            <div class="screenshot-item">
+              <div class="screenshot-placeholder">
+                <i class="fas fa-image"></i> Building Creations
+              </div>
+            </div>
+            <div class="screenshot-item">
+              <div class="screenshot-placeholder">
+                <i class="fas fa-image"></i> Nether Dimension
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="software-sidebar">
+        <div class="sidebar-section">
+          <h3 class="section-title">Quick Info</h3>
+          <div class="info-card">
+            <div class="info-item">
+              <span class="info-label">Developer</span>
+              <span class="info-value">Mojang Studios</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">License</span>
+              <span class="info-value">Paid</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Category</span>
+              <span class="info-value">Games & Entertainment</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Latest Version</span>
+              <span class="info-value">1.20.4 (Trails & Tales)</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Game Size</span>
+              <span class="info-value">2.8 GB</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Game Modes</span>
+              <span class="info-value">4+</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Safe Download</span>
+              <span class="info-value">
+                <i class="fas fa-shield-alt" style="color: var(--success);"></i> Verified
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section" id="download">
+          <h3 class="section-title">Purchase Options</h3>
+          <div class="download-options">
+            <div class="download-option">
+              <div class="platform-info">
+                <div class="platform-icon">
+                  <i class="fab fa-windows"></i>
+                </div>
+                <div class="platform-details">
+                  <h4>Java Edition</h4>
+                  <p>PC/Mac/Linux • $26.95</p>
+                </div>
+              </div>
+              <a href="#" class="download-link">Buy Now</a>
+            </div>
+            <div class="download-option">
+              <div class="platform-info">
+                <div class="platform-icon">
+                  <i class="fab fa-microsoft"></i>
+                </div>
+                <div class="platform-details">
+                  <h4>Bedrock Edition</h4>
+                  <p>Windows 10/11 • $29.99</p>
+                </div>
+              </div>
+              <a href="#" class="download-link">Buy Now</a>
+            </div>
+            <div class="download-option">
+              <div class="platform-info">
+                <div class="platform-icon">
+                  <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="platform-details">
+                  <h4>Mobile</h4>
+                  <p>Android/iOS • $6.99</p>
+                </div>
+              </div>
+              <a href="#" class="download-link">Buy Now</a>
+            </div>
+            <div class="download-option">
+              <div class="platform-info">
+                <div class="platform-icon">
+                  <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="platform-details">
+                  <h4>Console</h4>
+                  <p>PlayStation/Xbox/Switch</p>
+                </div>
+              </div>
+              <a href="#" class="download-link">Buy Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="section-title">Safety Information</h3>
+          <div class="info-card">
+            <div class="info-item">
+              <span class="info-label">Virus Scan</span>
+              <span class="info-value" style="color: var(--success);">
+                <i class="fas fa-check-circle"></i> Clean
+              </span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Publisher</span>
+              <span class="info-value" style="color: var(--success);">
+                <i class="fas fa-check-circle"></i> Verified
+              </span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Content Rating</span>
+              <span class="info-value">E10+ (Everyone 10+)</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Last Scanned</span>
+              <span class="info-value">Today</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="section-title">Minecraft Stats</h3>
+          <div class="info-card">
+            <div class="info-item">
+              <span class="info-label">Copies Sold</span>
+              <span class="info-value">300M+</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Monthly Players</span>
+              <span class="info-value">140M+</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Languages</span>
+              <span class="info-value">119</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Release Year</span>
+              <span class="info-value">2011</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="similar-software">
+      <h2>Similar Games</h2>
+      <div class="similar-grid">
+        <div class="similar-card">
+          <div class="similar-icon">
+            <i class="fas fa-cubes"></i>
+          </div>
+          <h4>Terraria</h4>
+          <p>2D sandbox adventure game</p>
+          <a href="software-terraria.html" class="view-similar">View Details</a>
+        </div>
+        <div class="similar-card">
+          <div class="similar-icon">
+            <i class="fas fa-fort-awesome"></i>
+          </div>
+          <h4>Fortnite</h4>
+          <p>Battle royale and creative mode</p>
+          <a href="software-fortnite.html" class="view-similar">View Details</a>
+        </div>
+        <div class="similar-card">
+          <div class="similar-icon">
+            <i class="fas fa-mountain"></i>
+          </div>
+          <h4>Valheim</h4>
+          <p>Viking survival and exploration</p>
+          <a href="software-valheim.html" class="view-similar">View Details</a>
+        </div>
+        <div class="similar-card">
+          <div class="similar-icon">
+            <i class="fas fa-dragon"></i>
+          </div>
+          <h4>Dragon Quest Builders</h4>
+          <p>Action RPG with building</p>
+          <a href="software-dqb.html" class="view-similar">View Details</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="logo">
+            <i class="fas fa-cube"></i>
+            <span>SoftHub</span>
+          </div>
+          <p class="footer-desc">Your trusted source for professional software downloads since 2020.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#">Productivity</a></li>
+            <li><a href="#">Development</a></li>
+            <li><a href="#">Graphics & Design</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Multimedia</a></li>
+            <li><a href="#">Utilities</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">DMCA</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Newsletter</h4>
+          <p>Stay updated with new software releases</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 SoftHub • Safe & Verified Software Downloads • All rights reserved</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Center</a>
+          <a href="#">Legal</a>
+          <a href="#">Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="logo">
+        <i class="fas fa-cube"></i>
+        <span>SoftHub</span>
+      </div>
+      <button class="mobile-menu-close" id="mobileMenuClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="category.html"><i class="fas fa-th-large"></i> Categories</a>
+      <a href="index.html#trending-apps"><i class="fas fa-fire"></i> Trending Apps</a>
+      <a href="index.html#trending-games"><i class="fas fa-gamepad"></i> Trending Games</a>
+      <a href="index.html#top-downloads"><i class="fas fa-trophy"></i> Top Downloads</a>
+      <a href="#"><i class="fas fa-user"></i> Account</a>
+    </nav>
+  </div>
+
+  <script>
+    document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+      document.getElementById('mobileMenu').classList.add('active');
+    });
+    
+    document.getElementById('mobileMenuClose').addEventListener('click', function() {
+      document.getElementById('mobileMenu').classList.remove('active');
+    });
+    
+    document.querySelectorAll('a[href="#download"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const downloadSection = document.getElementById('download');
+        if (downloadSection) {
+          window.scrollTo({
+            top: downloadSection.offsetTop - 100,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Game mode tabs functionality
+    const modeTabs = document.querySelectorAll('.mode-tab');
+    const modeContents = document.querySelectorAll('.mode-content');
+    
+    modeTabs.forEach(tab => {
+      tab.addEventListener('click', function() {
+        const mode = this.dataset.mode;
+        
+        // Remove active class from all tabs and contents
+        modeTabs.forEach(t => t.classList.remove('active'));
+        modeContents.forEach(c => c.classList.remove('active'));
+        
+        // Add active class to clicked tab and corresponding content
+        this.classList.add('active');
+        document.getElementById(`${mode}-mode`).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

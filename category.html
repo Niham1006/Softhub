@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software Categories - SoftHub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .breadcrumb {
+      padding: 20px 0;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    
+    .breadcrumb span {
+      margin: 0 8px;
+    }
+    
+    .category-header {
+      background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
+      padding: 40px 0;
+      border-radius: var(--radius);
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    
+    .category-header h1 {
+      color: var(--secondary);
+      margin-bottom: 15px;
+    }
+    
+    .category-header p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--gray);
+    }
+    
+    .category-main-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+    
+    .category-card-large {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 2px solid transparent;
+      position: relative;
+    }
+    
+    .category-card-large:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .category-icon-large {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      background-color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+    
+    .category-icon-large i {
+      font-size: 36px;
+      color: var(--primary);
+    }
+    
+    .category-card-large h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--secondary);
+    }
+    
+    .category-desc {
+      color: var(--gray);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .category-stats {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+    
+    .category-stat {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .stat-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+    
+    .sub-categories {
+      margin-top: 20px;
+    }
+    
+    .sub-categories h4 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--secondary);
+    }
+    
+    .sub-category-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .sub-category {
+      padding: 6px 12px;
+      background-color: var(--light);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--gray);
+      transition: var(--transition);
+    }
+    
+    .sub-category:hover {
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+    
+    .category-popular {
+      margin-top: 60px;
+    }
+    
+    .category-popular h2 {
+      margin-bottom: 30px;
+    }
+    
+    .popular-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    
+    .popular-app-card {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .popular-app-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .popular-app-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background-color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .popular-app-icon i {
+      font-size: 24px;
+      color: var(--primary);
+    }
+    
+    .popular-app-info {
+      flex-grow: 1;
+    }
+    
+    .popular-app-info h4 {
+      font-size: 1rem;
+      margin-bottom: 5px;
+      color: var(--secondary);
+    }
+    
+    .popular-app-info p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 5px;
+    }
+    
+    .app-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--warning);
+    }
+    
+    .cat-productivity .category-icon-large {
+      background-color: #dbeafe;
+    }
+    
+    .cat-productivity .category-icon-large i,
+    .cat-productivity .stat-value {
+      color: #2563eb;
+    }
+    
+    .cat-graphics .category-icon-large {
+      background-color: #f3e8ff;
+    }
+    
+    .cat-graphics .category-icon-large i,
+    .cat-graphics .stat-value {
+      color: #7c3aed;
+    }
+    
+    .cat-security .category-icon-large {
+      background-color: #fef3c7;
+    }
+    
+    .cat-security .category-icon-large i,
+    .cat-security .stat-value {
+      color: #d97706;
+    }
+    
+    .cat-development .category-icon-large {
+      background-color: #dcfce7;
+    }
+    
+    .cat-development .category-icon-large i,
+    .cat-development .stat-value {
+      color: #16a34a;
+    }
+    
+    .cat-multimedia .category-icon-large {
+      background-color: #fce7f3;
+    }
+    
+    .cat-multimedia .category-icon-large i,
+    .cat-multimedia .stat-value {
+      color: #db2777;
+    }
+    
+    .cat-utilities .category-icon-large {
+      background-color: #fef9c3;
+    }
+    
+    .cat-utilities .category-icon-large i,
+    .cat-utilities .stat-value {
+      color: #ca8a04;
+    }
+    
+    @media (max-width: 768px) {
+      .category-main-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .popular-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-cube"></i>
+          <span>SoftHub</span>
+        </div>
+        <nav class="nav">
+          <a href="index.html"><i class="fas fa-home"></i> Home</a>
+          <a href="category.html" class="active"><i class="fas fa-th-large"></i> Categories</a>
+          <a href="index.html#trending-apps"><i class="fas fa-fire"></i> Trending Apps</a>
+          <a href="index.html#trending-games"><i class="fas fa-gamepad"></i> Trending Games</a>
+          <a href="index.html#top-downloads"><i class="fas fa-trophy"></i> Top Downloads</a>
+          <a href="#"><i class="fas fa-user"></i> Account</a>
+        </nav>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>></span>
+      <span>Software Categories</span>
+    </div>
+
+    <section class="category-header">
+      <h1>Software Categories</h1>
+      <p>Browse our extensive collection of software organized by category. Find the perfect tools for your needs.</p>
+    </section>
+
+    <section class="categories-list">
+      <div class="category-main-grid">
+        <div class="category-card-large cat-productivity">
+          <div class="category-icon-large">
+            <i class="fas fa-briefcase"></i>
+          </div>
+          <h3>Productivity</h3>
+          <p class="category-desc">
+            Office suites, project management tools, note-taking apps, and workflow optimization software to boost your efficiency.
+          </p>
+          <div class="category-stats">
+            <div class="category-stat">
+              <span class="stat-value">450+</span>
+              <span class="stat-label">Applications</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">12.5M</span>
+              <span class="stat-label">Downloads</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">4.7</span>
+              <span class="stat-label">Avg Rating</span>
+            </div>
+          </div>
+          <div class="sub-categories">
+            <h4>Popular Sub-categories:</h4>
+            <div class="sub-category-list">
+              <span class="sub-category">Office Suites</span>
+              <span class="sub-category">Project Management</span>
+              <span class="sub-category">Note Taking</span>
+              <span class="sub-category">Calendar & Scheduling</span>
+              <span class="sub-category">Email Clients</span>
+            </div>
+          </div>
+          <a href="category-productivity.html" class="btn btn-outline" style="margin-top: 20px; display: inline-block;">
+            <i class="fas fa-arrow-right"></i> Browse Productivity
+          </a>
+        </div>
+
+        <div class="category-card-large cat-graphics">
+          <div class="category-icon-large">
+            <i class="fas fa-paint-brush"></i>
+          </div>
+          <h3>Graphics & Design</h3>
+          <p class="category-desc">
+            Creative tools for designers, illustrators, and visual artists. Photo editors, vector graphics, 3D modeling, and UI/UX design software.
+          </p>
+          <div class="category-stats">
+            <div class="category-stat">
+              <span class="stat-value">320+</span>
+              <span class="stat-label">Applications</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">8.2M</span>
+              <span class="stat-label">Downloads</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">4.6</span>
+              <span class="stat-label">Avg Rating</span>
+            </div>
+          </div>
+          <div class="sub-categories">
+            <h4>Popular Sub-categories:</h4>
+            <div class="sub-category-list">
+              <span class="sub-category">Photo Editing</span>
+              <span class="sub-category">Vector Graphics</span>
+              <span class="sub-category">3D Modeling</span>
+              <span class="sub-category">UI/UX Design</span>
+              <span class="sub-category">Video Editing</span>
+            </div>
+          </div>
+          <a href="category-graphics.html" class="btn btn-outline" style="margin-top: 20px; display: inline-block;">
+            <i class="fas fa-arrow-right"></i> Browse Graphics
+          </a>
+        </div>
+
+        <div class="category-card-large cat-security">
+          <div class="category-icon-large">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Security & Antivirus</h3>
+          <p class="category-desc">
+            Protection tools for your devices and data. Antivirus software, VPNs, password managers, and system security utilities.
+          </p>
+          <div class="category-stats">
+            <div class="category-stat">
+              <span class="stat-value">180+</span>
+              <span class="stat-label">Applications</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">15.3M</span>
+              <span class="stat-label">Downloads</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">4.5</span>
+              <span class="stat-label">Avg Rating</span>
+            </div>
+          </div>
+          <div class="sub-categories">
+            <h4>Popular Sub-categories:</h4>
+            <div class="sub-category-list">
+              <span class="sub-category">Antivirus</span>
+              <span class="sub-category">VPN Services</span>
+              <span class="sub-category">Password Managers</span>
+              <span class="sub-category">Firewall</span>
+              <span class="sub-category">Encryption Tools</span>
+            </div>
+          </div>
+          <a href="category-security.html" class="btn btn-outline" style="margin-top: 20px; display: inline-block;">
+            <i class="fas fa-arrow-right"></i> Browse Security
+          </a>
+        </div>
+
+        <div class="category-card-large cat-development">
+          <div class="category-icon-large">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3>Developer Tools</h3>
+          <p class="category-desc">
+            IDEs, version control systems, text editors, database tools, and programming utilities for software developers and engineers.
+          </p>
+          <div class="category-stats">
+            <div class="category-stat">
+              <span class="stat-value">560+</span>
+              <span class="stat-label">Applications</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">9.8M</span>
+              <span class="stat-label">Downloads</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">4.8</span>
+              <span class="stat-label">Avg Rating</span>
+            </div>
+          </div>
+          <div class="sub-categories">
+            <h4>Popular Sub-categories:</h4>
+            <div class="sub-category-list">
+              <span class="sub-category">IDEs</span>
+              <span class="sub-category">Text Editors</span>
+              <span class="sub-category">Version Control</span>
+              <span class="sub-category">Database Tools</span>
+              <span class="sub-category">API Testing</span>
+            </div>
+          </div>
+          <a href="category-development.html" class="btn btn-outline" style="margin-top: 20px; display: inline-block;">
+            <i class="fas fa-arrow-right"></i> Browse Dev Tools
+          </a>
+        </div>
+
+        <div class="category-card-large cat-multimedia">
+          <div class="category-icon-large">
+            <i class="fas fa-photo-video"></i>
+          </div>
+          <h3>Multimedia</h3>
+          <p class="category-desc">
+            Audio and video software for media playback, editing, streaming, and management. Media players, audio editors, and streaming apps.
+          </p>
+          <div class="category-stats">
+            <div class="category-stat">
+              <span class="stat-value">290+</span>
+              <span class="stat-label">Applications</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">21.4M</span>
+              <span class="stat-label">Downloads</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">4.4</span>
+              <span class="stat-label">Avg Rating</span>
+            </div>
+          </div>
+          <div class="sub-categories">
+            <h4>Popular Sub-categories:</h4>
+            <div class="sub-category-list">
+              <span class="sub-category">Media Players</span>
+              <span class="sub-category">Audio Editing</span>
+              <span class="sub-category">Video Editing</span>
+              <span class="sub-category">Streaming Apps</span>
+              <span class="sub-category">Screen Recording</span>
+            </div>
+          </div>
+          <a href="category-multimedia.html" class="btn btn-outline" style="margin-top: 20px; display: inline-block;">
+            <i class="fas fa-arrow-right"></i> Browse Multimedia
+          </a>
+        </div>
+
+        <div class="category-card-large cat-utilities">
+          <div class="category-icon-large">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h3>Utilities</h3>
+          <p class="category-desc">
+            System tools, file managers, backup solutions, and optimization software to enhance your computer's performance and functionality.
+          </p>
+          <div class="category-stats">
+            <div class="category-stat">
+              <span class="stat-value">410+</span>
+              <span class="stat-label">Applications</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">18.7M</span>
+              <span class="stat-label">Downloads</span>
+            </div>
+            <div class="category-stat">
+              <span class="stat-value">4.3</span>
+              <span class="stat-label">Avg Rating</span>
+            </div>
+          </div>
+          <div class="sub-categories">
+            <h4>Popular Sub-categories:</h4>
+            <div class="sub-category-list">
+              <span class="sub-category">File Management</span>
+              <span class="sub-category">System Cleanup</span>
+              <span class="sub-category">Backup Tools</span>
+              <span class="sub-category">Disk Utilities</span>
+              <span class="sub-category">Network Tools</span>
+            </div>
+          </div>
+          <a href="category-utilities.html" class="btn btn-outline" style="margin-top: 20px; display: inline-block;">
+            <i class="fas fa-arrow-right"></i> Browse Utilities
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-popular">
+      <h2>More Categories</h2>
+      <div class="popular-grid">
+        <div class="popular-app-card">
+          <div class="popular-app-icon" style="background-color: #e0f2fe;">
+            <i class="fas fa-comments" style="color: #0284c7;"></i>
+          </div>
+          <div class="popular-app-info">
+            <h4>Communication</h4>
+            <p>Email, chat, video conferencing</p>
+            <div class="app-rating">
+              <i class="fas fa-star"></i>
+              <span>4.5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="popular-app-card">
+          <div class="popular-app-icon" style="background-color: #f0fdf4;">
+            <i class="fas fa-chart-line" style="color: #16a34a;"></i>
+          </div>
+          <div class="popular-app-info">
+            <h4>Business & Finance</h4>
+            <p>Accounting, CRM, analytics</p>
+            <div class="app-rating">
+              <i class="fas fa-star"></i>
+              <span>4.4</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="popular-app-card">
+          <div class="popular-app-icon" style="background-color: #fef7cd;">
+            <i class="fas fa-graduation-cap" style="color: #ca8a04;"></i>
+          </div>
+          <div class="popular-app-info">
+            <h4>Education</h4>
+            <p>Learning platforms, reference tools</p>
+            <div class="app-rating">
+              <i class="fas fa-star"></i>
+              <span>4.6</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="popular-app-card">
+          <div class="popular-app-icon" style="background-color: #fce7f3;">
+            <i class="fas fa-gamepad" style="color: #db2777;"></i>
+          </div>
+          <div class="popular-app-info">
+            <h4>Games & Entertainment</h4>
+            <p>Gaming platforms, entertainment apps</p>
+            <div class="app-rating">
+              <i class="fas fa-star"></i>
+              <span>4.7</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="popular-app-card">
+          <div class="popular-app-icon" style="background-color: #f3e8ff;">
+            <i class="fas fa-globe" style="color: #7c3aed;"></i>
+          </div>
+          <div class="popular-app-info">
+            <h4>Web Browsers</h4>
+            <p>Browsers, extensions, privacy tools</p>
+            <div class="app-rating">
+              <i class="fas fa-star"></i>
+              <span>4.5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="popular-app-card">
+          <div class="popular-app-icon" style="background-color: #dcfce7;">
+            <i class="fas fa-network-wired" style="color: #16a34a;"></i>
+          </div>
+          <div class="popular-app-info">
+            <h4>Networking</h4>
+            <p>Network tools, remote access, servers</p>
+            <div class="app-rating">
+              <i class="fas fa-star"></i>
+              <span>4.3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="logo">
+            <i class="fas fa-cube"></i>
+            <span>SoftHub</span>
+          </div>
+          <p class="footer-desc">Your trusted source for professional software downloads since 2020.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#">Productivity</a></li>
+            <li><a href="#">Development</a></li>
+            <li><a href="#">Graphics & Design</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Multimedia</a></li>
+            <li><a href="#">Utilities</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">DMCA</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Newsletter</h4>
+          <p>Stay updated with new software releases</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 SoftHub • Safe & Verified Software Downloads • All rights reserved</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Center</a>
+          <a href="#">Legal</a>
+          <a href="#">Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="logo">
+        <i class="fas fa-cube"></i>
+        <span>SoftHub</span>
+      </div>
+      <button class="mobile-menu-close" id="mobileMenuClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="category.html" class="active"><i class="fas fa-th-large"></i> Categories</a>
+      <a href="index.html#trending-apps"><i class="fas fa-fire"></i> Trending Apps</a>
+      <a href="index.html#trending-games"><i class="fas fa-gamepad"></i> Trending Games</a>
+      <a href="index.html#top-downloads"><i class="fas fa-trophy"></i> Top Downloads</a>
+      <a href="#"><i class="fas fa-user"></i> Account</a>
+    </nav>
+  </div>
+
+  <script>
+    document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+      document.getElementById('mobileMenu').classList.add('active');
+    });
+    
+    document.getElementById('mobileMenuClose').addEventListener('click', function() {
+      document.getElementById('mobileMenu').classList.remove('active');
+    });
+  </script>
+</body>
+</html>

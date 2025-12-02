@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoftHub – Professional Software Library</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-cube"></i>
+          <span>SoftHub</span>
+        </div>
+        <nav class="nav">
+          <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+          <a href="category.html"><i class="fas fa-th-large"></i> Categories</a>
+          <a href="#trending-apps"><i class="fas fa-fire"></i> Trending Apps</a>
+          <a href="#trending-games"><i class="fas fa-gamepad"></i> Trending Games</a>
+          <a href="#top-downloads"><i class="fas fa-trophy"></i> Top Downloads</a>
+          <a href="#"><i class="fas fa-user"></i> Account</a>
+        </nav>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Your Trusted Software Download Portal</h1>
+        <p>Browse organized categories, system requirements, and safe download options — all in one place.</p>
+        <div class="search-container">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="search" placeholder="Search for software, tools, games..." />
+          <button class="search-btn">Search</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">10,000+</span>
+            <span class="stat-label">Verified Apps</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">5M+</span>
+            <span class="stat-label">Downloads</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Virus Free</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+   
+    <section class="categories-preview">
+      <div class="section-header">
+        <h2>Popular Categories</h2>
+        <a href="category.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <i class="fas fa-briefcase"></i>
+          <h3>Productivity</h3>
+          <p>Office tools, project management, and workflow software</p>
+          <span class="cat-count">450+ apps</span>
+        </div>
+        <div class="cat-card">
+          <i class="fas fa-paint-brush"></i>
+          <h3>Graphics & Design</h3>
+          <p>Creative tools for designers and visual artists</p>
+          <span class="cat-count">320+ apps</span>
+        </div>
+        <div class="cat-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Security & Antivirus</h3>
+          <p>Protection tools for your devices and data</p>
+          <span class="cat-count">180+ apps</span>
+        </div>
+        <div class="cat-card">
+          <i class="fas fa-code"></i>
+          <h3>Developer Tools</h3>
+          <p>IDEs, version control, and programming utilities</p>
+          <span class="cat-count">560+ apps</span>
+        </div>
+        <div class="cat-card">
+          <i class="fas fa-photo-video"></i>
+          <h3>Multimedia</h3>
+          <p>Audio, video, and media editing software</p>
+          <span class="cat-count">290+ apps</span>
+        </div>
+        <div class="cat-card">
+          <i class="fas fa-tools"></i>
+          <h3>Utilities</h3>
+          <p>System tools, file managers, and optimization</p>
+          <span class="cat-count">410+ apps</span>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="trending-apps" class="trending">
+      <div class="section-header">
+        <h2>Trending Apps</h2>
+        <div class="filter-options">
+          <span class="filter-label">Sort by:</span>
+          <select class="filter-select">
+            <option>Popularity</option>
+            <option>Recent</option>
+            <option>Rating</option>
+          </select>
+        </div>
+      </div>
+      <div class="trend-grid">
+        <div class="trend-card">
+          <div class="app-icon">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <div class="app-info">
+            <h3>WhatsApp Desktop</h3>
+            <p>Messaging and video calling application</p>
+            <div class="app-meta">
+              <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+              <span class="downloads">5M+ downloads</span>
+            </div>
+            <div class="app-tags">
+              <span class="tag free">Free</span>
+              <span class="tag platform"><i class="fas fa-desktop"></i> Windows/Mac</span>
+            </div>
+          </div>
+          <a href="software-whatsapp.html" class="btn btn-outline">View Details</a>
+        </div>
+        <div class="trend-card">
+          <div class="app-icon">
+            <i class="fas fa-video"></i>
+          </div>
+          <div class="app-info">
+            <h3>Zoom</h3>
+            <p>Video conferencing and collaboration tool</p>
+            <div class="app-meta">
+              <span class="rating"><i class="fas fa-star"></i> 4.5</span>
+              <span class="downloads">8M+ downloads</span>
+            </div>
+            <div class="app-tags">
+              <span class="tag free">Free</span>
+              <span class="tag platform"><i class="fas fa-desktop"></i> Cross-platform</span>
+            </div>
+          </div>
+          <a href="software-zoom.html" class="btn btn-outline">View Details</a>
+        </div>
+        <div class="trend-card">
+          <div class="app-icon">
+            <i class="fab fa-slack"></i>
+          </div>
+          <div class="app-info">
+            <h3>Slack</h3>
+            <p>Business communication and team collaboration</p>
+            <div class="app-meta">
+              <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+              <span class="downloads">3M+ downloads</span>
+            </div>
+            <div class="app-tags">
+              <span class="tag freemium">Freemium</span>
+              <span class="tag platform"><i class="fas fa-desktop"></i> All Platforms</span>
+            </div>
+          </div>
+          <a href="software-slack.html" class="btn btn-outline">View Details</a>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="trending-games" class="trending">
+      <div class="section-header">
+        <h2>Trending Games</h2>
+        <a href="#" class="view-all">View All Games <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="trend-grid">
+        <div class="trend-card">
+          <div class="app-icon game">
+            <i class="fas fa-cube"></i>
+          </div>
+          <div class="app-info">
+            <h3>Minecraft</h3>
+            <p>Sandbox building and adventure game</p>
+            <div class="app-meta">
+              <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+              <span class="downloads">12M+ downloads</span>
+            </div>
+            <div class="app-tags">
+              <span class="tag paid">Paid</span>
+              <span class="tag platform"><i class="fas fa-desktop"></i> Cross-platform</span>
+            </div>
+          </div>
+          <a href="software-minecraft.html" class="btn btn-outline">View Details</a>
+        </div>
+        <div class="trend-card">
+          <div class="app-icon game">
+            <i class="fas fa-futbol"></i>
+          </div>
+          <div class="app-info">
+            <h3>FIFA 25</h3>
+            <p>Latest football simulation game</p>
+            <div class="app-meta">
+              <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+              <span class="downloads">2M+ downloads</span>
+            </div>
+            <div class="app-tags">
+              <span class="tag paid">Paid</span>
+              <span class="tag platform"><i class="fas fa-gamepad"></i> Console/PC</span>
+            </div>
+          </div>
+          <a href="software-fifa.html" class="btn btn-outline">View Details</a>
+        </div>
+        <div class="trend-card">
+          <div class="app-icon game">
+            <i class="fas fa-user-astronaut"></i>
+          </div>
+          <div class="app-info">
+            <h3>Among Us</h3>
+            <p>Multiplayer social deduction game</p>
+            <div class="app-meta">
+              <span class="rating"><i class="fas fa-star"></i> 4.4</span>
+              <span class="downloads">15M+ downloads</span>
+            </div>
+            <div class="app-tags">
+              <span class="tag free">Free</span>
+              <span class="tag platform"><i class="fas fa-mobile-alt"></i> Mobile/PC</span>
+            </div>
+          </div>
+          <a href="software-amongus.html" class="btn btn-outline">View Details</a>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="top-downloads" class="featured">
+      <div class="section-header">
+        <h2>Top 10 Downloads</h2>
+        <div class="time-filter">
+          <button class="time-btn active">This Week</button>
+          <button class="time-btn">This Month</button>
+          <button class="time-btn">All Time</button>
+        </div>
+      </div>
+      <div class="feat-grid">
+        
+        <div class="feat-card">
+          <div class="rank-badge">1</div>
+          <div class="app-icon">
+            <i class="fas fa-paint-brush"></i> 
+          </div>
+          <div class="feat-info">
+            <h3>Adobe Photoshop</h3>
+            <p class="feat-desc">Professional photo editing and graphic design software with advanced tools.</p>
+            <div class="feat-meta">
+              <div class="meta-item">
+                <i class="fas fa-download"></i>
+                <span>2.4M downloads</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-file-archive"></i>
+                <span>2.1 GB</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-calendar"></i>
+                <span>2025.1</span>
+              </div>
+            </div>
+            <div class="feat-tags">
+              <span class="tag subscription">Subscription</span>
+              <span class="tag category">Graphics</span>
+            </div>
+          </div>
+          <a href="software-photoshop.html" class="btn btn-primary"><i class="fas fa-info-circle"></i> View Details</a>
+        </div>
+        
+        
+        <div class="feat-card">
+          <div class="rank-badge">2</div>
+          <div class="app-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <div class="feat-info">
+            <h3>Visual Studio Code</h3>
+            <p class="feat-desc">Lightweight but powerful source code editor with built-in Git support.</p>
+            <div class="feat-meta">
+              <div class="meta-item">
+                <i class="fas fa-download"></i>
+                <span>3.1M downloads</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-file-archive"></i>
+                <span>85 MB</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-calendar"></i>
+                <span>1.85</span>
+              </div>
+            </div>
+            <div class="feat-tags">
+              <span class="tag free">Free</span>
+              <span class="tag category">Development</span>
+            </div>
+          </div>
+          <a href="software-vscode.html" class="btn btn-primary"><i class="fas fa-info-circle"></i> View Details</a>
+        </div>
+        
+        
+        <div class="feat-card">
+          <div class="rank-badge">3</div>
+          <div class="app-icon">
+            <i class="fas fa-file-archive"></i>
+          </div>
+          <div class="feat-info">
+            <h3>WinRAR</h3>
+            <p class="feat-desc">Powerful archiver utility to compress, encrypt, and manage file archives.</p>
+            <div class="feat-meta">
+              <div class="meta-item">
+                <i class="fas fa-download"></i>
+                <span>1.8M downloads</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-file-archive"></i>
+                <span>3.2 MB</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-calendar"></i>
+                <span>6.24</span>
+              </div>
+            </div>
+            <div class="feat-tags">
+              <span class="tag trial">Trial</span>
+              <span class="tag category">Utilities</span>
+            </div>
+          </div>
+          <a href="software-winrar.html" class="btn btn-primary"><i class="fas fa-info-circle"></i> View Details</a>
+        </div>
+      </div>
+      
+      
+      <div class="top-list">
+        <h3>Complete Top 10 List</h3>
+        <ol class="top10-list">
+          <li><span class="list-rank">1</span> <span class="list-app">Adobe Photoshop</span> <span class="list-category">Graphics</span></li>
+          <li><span class="list-rank">2</span> <span class="list-app">Visual Studio Code</span> <span class="list-category">Development</span></li>
+          <li><span class="list-rank">3</span> <span class="list-app">WinRAR</span> <span class="list-category">Utilities</span></li>
+          <li><span class="list-rank">4</span> <span class="list-app">Google Chrome</span> <span class="list-category">Browser</span></li>
+          <li><span class="list-rank">5</span> <span class="list-app">VLC Media Player</span> <span class="list-category">Multimedia</span></li>
+          <li><span class="list-rank">6</span> <span class="list-app">CCleaner</span> <span class="list-category">Utilities</span></li>
+          <li><span class="list-rank">7</span> <span class="list-app">Notion</span> <span class="list-category">Productivity</span></li>
+          <li><span class="list-rank">8</span> <span class="list-app">Discord</span> <span class="list-category">Communication</span></li>
+          <li><span class="list-rank">9</span> <span class="list-app">Spotify</span> <span class="list-category">Multimedia</span></li>
+          <li><span class="list-rank">10</span> <span class="list-app">Malwarebytes</span> <span class="list-category">Security</span></li>
+        </ol>
+      </div>
+    </section>
+
+    
+    <section class="trust-section">
+      <div class="trust-content">
+        <h2><i class="fas fa-shield-alt"></i> Safe & Verified Downloads</h2>
+        <p>Every software on SoftHub is thoroughly scanned for malware and verified for authenticity.</p>
+        <div class="trust-features">
+          <div class="trust-feature">
+            <i class="fas fa-virus-slash"></i>
+            <h3>Malware Free</h3>
+            <p>All files are scanned with multiple antivirus engines</p>
+          </div>
+          <div class="trust-feature">
+            <i class="fas fa-certificate"></i>
+            <h3>Verified Publishers</h3>
+            <p>Direct downloads from official sources</p>
+          </div>
+          <div class="trust-feature">
+            <i class="fas fa-history"></i>
+            <h3>Version Tracking</h3>
+            <p>Always up-to-date with latest stable releases</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="logo">
+            <i class="fas fa-cube"></i>
+            <span>SoftHub</span>
+          </div>
+          <p class="footer-desc">Your trusted source for professional software downloads since 2020.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#">Productivity</a></li>
+            <li><a href="#">Development</a></li>
+            <li><a href="#">Graphics & Design</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Multimedia</a></li>
+            <li><a href="#">Utilities</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">DMCA</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Newsletter</h4>
+          <p>Stay updated with new software releases</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address" />
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 SoftHub • Safe & Verified Software Downloads • All rights reserved</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Center</a>
+          <a href="#">Legal</a>
+          <a href="#">Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+ 
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="logo">
+        <i class="fas fa-cube"></i>
+        <span>SoftHub</span>
+      </div>
+      <button class="mobile-menu-close" id="mobileMenuClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+      <a href="category.html"><i class="fas fa-th-large"></i> Categories</a>
+      <a href="#trending-apps"><i class="fas fa-fire"></i> Trending Apps</a>
+      <a href="#trending-games"><i class="fas fa-gamepad"></i> Trending Games</a>
+      <a href="#top-downloads"><i class="fas fa-trophy"></i> Top Downloads</a>
+      <a href="#"><i class="fas fa-user"></i> Account</a>
+    </nav>
+  </div>
+
+  <script>
+    
+    document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+      document.getElementById('mobileMenu').classList.add('active');
+    });
+    
+    document.getElementById('mobileMenuClose').addEventListener('click', function() {
+      document.getElementById('mobileMenu').classList.remove('active');
+    });
+    
+    
+    document.querySelectorAll('.time-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('.time-btn').forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+    
+   
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        if(this.getAttribute('href') !== '#') {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if(targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if(targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+            
+            
+            document.getElementById('mobileMenu').classList.remove('active');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
